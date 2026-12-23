@@ -17,6 +17,8 @@ It is used in Enso to generate downloadable or persisted Excel files from domain
 
 ## Installation
 
+Use OpenSpout 5.16.1 or later in the 5.x series for the [ODS and XLSX reader security fix](https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg). OpenSpout 4.x remains compatible but does not include this fix.
+
 Install the package:
 
 ```bash
@@ -56,7 +58,7 @@ class ContractorStock implements ExportsExcel
     {
         return match ($sheet) {
             'stock' => ['Product', 'Quantity'],
-            'history' => ['Date', 'Product', 'Quantity'],
+            'movements' => ['Date', 'Product', 'Quantity'],
         };
     }
 
@@ -64,13 +66,13 @@ class ContractorStock implements ExportsExcel
     {
         return match ($sheet) {
             'stock' => [['Panel', 12]],
-            'history' => [['2026-04-18', 'Panel', 12]],
+            'movements' => [['2026-04-18', 'Panel', 12]],
         };
     }
 
     public function sheets(): array
     {
-        return ['stock', 'history'];
+        return ['stock', 'movements'];
     }
 }
 ```

@@ -15,7 +15,7 @@ class BasicExport implements ExportsExcel
     {
         return match ($sheet) {
             'stock'   => ['Product', 'Quantity'],
-            'history' => ['Date', 'Product', 'Quantity'],
+            'movements' => ['Date', 'Product', 'Quantity'],
         };
     }
 
@@ -26,7 +26,7 @@ class BasicExport implements ExportsExcel
                 ['Panel', 12],
                 ['Inverter', 4],
             ],
-            'history' => [
+            'movements' => [
                 ['2026-04-18', 'Panel', 12],
             ],
         };
@@ -34,6 +34,6 @@ class BasicExport implements ExportsExcel
 
     public function sheets(): array
     {
-        return ['stock', 'history'];
+        return ['stock', 'movements'];
     }
 }

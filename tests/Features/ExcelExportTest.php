@@ -75,7 +75,7 @@ class ExcelExportTest extends TestCase
 
         $this->assertCount(2, $sheets);
         $this->assertSame('stock', $sheets[0]->getName());
-        $this->assertSame('history', $sheets[1]->getName());
+        $this->assertSame('movements', $sheets[1]->getName());
 
         $stockRows = array_values(array_map(
             fn ($row) => $row->toArray(),
